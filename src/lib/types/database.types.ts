@@ -693,6 +693,10 @@ export type Database = {
           user_id: string
         }[]
       }
+      get_public_catalog_stats: {
+        Args: Record<PropertyKey, never>
+        Returns: Json
+      }
     }
     Enums: {
       [_ in never]: never

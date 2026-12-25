@@ -18,15 +18,42 @@ import { BrandLogo } from '@/components/ui/BrandLogo';
 
 export const dynamic = 'force-dynamic';
 
+interface PublicCatalogStats {
+  total_tracks: number;
+  total_videos: number;
+  total_lessons: number;
+  total_questions: number;
+  per_track: Array<{
+    track_id: string;
+    video_count: number;
+    lesson_count: number;
+  }>;
+}
+
 export default async function LandingPage() {
   const supabase = await createClient();
-  const [{ data: userData }, { data: tracks }] = await Promise.all([
+  const [{ data: userData }, { data: tracks }, { data: statsRaw }] = await Promise.all([
     supabase.auth.getUser(),
     supabase.from('tracks').select('id, short_title, title, description, sort_order').order('sort_order'),
+    supabase.rpc('get_public_catalog_stats'),
   ]);
 
   const isLoggedIn = Boolean(userData.user);
   const trackList = tracks || [];
+  const stats = (statsRaw as unknown as PublicCatalogStats | null) || {
+    total_tracks: trackList.length,
+    total_videos: 0,
+    total_lessons: 0,
+    total_questions: 0,
+    per_track: [],
+  };
+
+  const totalTracks = stats.total_tracks || trackList.length;
+  const totalVideos = stats.total_videos || 0;
+  const totalLessons = stats.total_lessons || 0;
+  const perTrackMap = new Map(
+    (stats.per_track || []).map((item) => [item.track_id, item])
+  );
 
   return (
     <div className="min-h-screen bg-[var(--bg-canvas)] text-[var(--ink-primary)]">
@@ -95,9 +122,11 @@ export default async function LandingPage() {
 
             <p className="mb-7 max-w-xl text-sm leading-relaxed text-[var(--ink-secondary)] sm:text-base">
               منصة تعليمية تفاعلية متكاملة لطلاب كلية الحاسبات والمعلومات بجامعة العريش — تجمع بين{' '}
-              <strong className="text-[var(--ink-primary)]">18 درس فيديو عالي الجودة بالسبورة والكود الحي</strong>،{' '}
-              ومعمل كود احترافي بالإكمال التلقائي، و12 تحدياً ذاتي التصحيح،{' '}
-              واختبارات بمراجعة مشرف فورية، وشهادات إتمام رسمية برمز QR.
+              <strong className="text-[var(--ink-primary)]">
+                مكتبة فيديوهات شرح تفاعلية بالسبورة والكود الحي ({totalVideos} فيديو متاح حالياً)
+              </strong>
+              ، ومعمل كود احترافي بالإكمال التلقائي، وتحديات عملية ذاتية التصحيح، واختبارات بمراجعة مشرف
+              فورية، وشهادات إتمام رسمية برمز QR.
             </p>
 
             <div className="flex flex-wrap items-center gap-3">
@@ -120,16 +149,16 @@ export default async function LandingPage() {
 
             <div className="mt-8 grid grid-cols-3 gap-3 border-t border-[var(--border-hairline)] pt-6">
               <div>
-                <div className="tnum text-2xl font-extrabold text-[var(--accent)]">18</div>
-                <div className="text-xs text-[var(--ink-muted)]">فيديو استوديو HD (~50 دقيقة)</div>
+                <div className="tnum text-2xl font-extrabold text-[var(--accent)]">{totalVideos}</div>
+                <div className="text-xs text-[var(--ink-muted)]">فيديو شرح تفاعلي HD</div>
               </div>
               <div>
-                <div className="tnum text-2xl font-extrabold text-[var(--ink-primary)]">12</div>
-                <div className="text-xs text-[var(--ink-muted)]">تحدياً ذاتي التصحيح</div>
+                <div className="tnum text-2xl font-extrabold text-[var(--ink-primary)]">{totalLessons}</div>
+                <div className="text-xs text-[var(--ink-muted)]">درساً وتحدياً عملياً</div>
               </div>
               <div>
-                <div className="tnum text-2xl font-extrabold text-[var(--success)]">100%</div>
-                <div className="text-xs text-[var(--ink-muted)]">تطبيق حي + شهادة QR</div>
+                <div className="tnum text-2xl font-extrabold text-[var(--success)]">{totalTracks}</div>
+                <div className="text-xs text-[var(--ink-muted)]">مسارات دراسية متجددة</div>
               </div>
             </div>
           </div>
@@ -155,8 +184,8 @@ export default async function LandingPage() {
           {[
             {
               icon: PlayCircle,
-              title: '18 درس فيديو بالسبورة والكود الحي',
-              desc: '6 دروس كاملة لكل مسار (HTML5 / CSS3 / JS) بمشغّل مخصّص يدعم التحكم بالسرعة وحفظ آخر ثانية تلقائياً.',
+              title: 'مكتبة فيديوهات متجددة بالسبورة والكود الحي',
+              desc: `تضم المنصة حالياً ${totalVideos} درس فيديو عبر ${totalTracks} مسارات بمشغّل مخصّص يدعم التحكم بالسرعة وحفظ آخر ثانية تلقائياً مع إمكانية التوسع بلا حدود.`,
             },
             {
               icon: Terminal,
@@ -165,8 +194,8 @@ export default async function LandingPage() {
             },
             {
               icon: Code2,
-              title: '12 تحدياً عملياً ذاتي التصحيح + XP',
-              desc: 'اختبر كودك ضد مصحّح DOM/CSS/JS حي خطوة بخطوة واكسب نقاط خبرة وتصدّر لوحة المتصدرين.',
+              title: 'تحديات عملية ذاتية التصحيح + XP',
+              desc: `طبّق عملياً عبر ${totalLessons} درساً وتحدياً مع مصحّح كود فوري واكسب نقاط خبرة وتصدّر لوحة المتصدرين.`,
             },
             {
               icon: Inbox,
@@ -221,36 +250,49 @@ export default async function LandingPage() {
           </div>
 
           <div className="grid grid-cols-1 gap-5 md:grid-cols-3">
-            {trackList.map((track, i) => (
-              <div
-                key={track.id}
-                className="flex flex-col justify-between rounded-xl border border-[var(--border-strong)] bg-[var(--bg-surface)] p-6"
-              >
-                <div>
-                  <div className="mb-3 flex items-center justify-between">
-                    <span className="font-mono-code rounded-md bg-[var(--accent-subtle)] px-2.5 py-1 text-xs font-bold text-[var(--accent)]">
-                      0{i + 1} · {track.short_title}
-                    </span>
-                    <span className="inline-flex items-center gap-1 text-xs text-[var(--ink-muted)]">
-                      <Lock className="h-3.5 w-3.5" />
-                      {isLoggedIn ? 'مفتوح لك' : 'للمسجّلين'}
-                    </span>
-                  </div>
-                  <h3 className="mb-2 text-lg font-bold">{track.title}</h3>
-                  <p className="mb-5 text-sm leading-relaxed text-[var(--ink-secondary)]">
-                    {track.description}
-                  </p>
-                </div>
-
-                <Link
-                  href={isLoggedIn ? `/tracks/${track.id}` : `/signup?track=${track.id}`}
-                  className="inline-flex w-full items-center justify-center gap-2 rounded-lg border border-[var(--border-strong)] bg-[var(--bg-canvas)] py-2.5 text-xs font-bold text-[var(--ink-primary)] transition hover:border-[var(--accent)] hover:text-[var(--accent)]"
+            {trackList.map((track, i) => {
+              const tStats = perTrackMap.get(track.id);
+              const tVideos = tStats?.video_count ?? 0;
+              const tLessons = tStats?.lesson_count ?? 0;
+              return (
+                <div
+                  key={track.id}
+                  className="flex flex-col justify-between rounded-xl border border-[var(--border-strong)] bg-[var(--bg-surface)] p-6"
                 >
-                  <Trophy className="h-3.5 w-3.5" />
-                  {isLoggedIn ? `الدخول لمسار ${track.short_title}` : `ابدأ مسار ${track.short_title}`}
-                </Link>
-              </div>
-            ))}
+                  <div>
+                    <div className="mb-3 flex items-center justify-between gap-2">
+                      <span className="font-mono-code rounded-md bg-[var(--accent-subtle)] px-2.5 py-1 text-xs font-bold text-[var(--accent)]">
+                        {String(i + 1).padStart(2, '0')} · {track.short_title}
+                      </span>
+                      <span className="inline-flex items-center gap-1 text-xs text-[var(--ink-muted)]">
+                        <Lock className="h-3.5 w-3.5" />
+                        {isLoggedIn ? 'مفتوح لك' : 'للمسجّلين'}
+                      </span>
+                    </div>
+                    <h3 className="mb-2 text-lg font-bold">{track.title}</h3>
+                    <p className="mb-4 text-sm leading-relaxed text-[var(--ink-secondary)]">
+                      {track.description}
+                    </p>
+                    <div className="mb-5 flex items-center gap-3 text-[11px] font-semibold text-[var(--ink-muted)]">
+                      <span className="tnum rounded-md border border-[var(--border-hairline)] bg-[var(--bg-canvas)] px-2 py-0.5">
+                        {tVideos} فيديو
+                      </span>
+                      <span className="tnum rounded-md border border-[var(--border-hairline)] bg-[var(--bg-canvas)] px-2 py-0.5">
+                        {tLessons} دروس
+                      </span>
+                    </div>
+                  </div>
+
+                  <Link
+                    href={isLoggedIn ? `/tracks/${track.id}` : `/signup?track=${track.id}`}
+                    className="inline-flex w-full items-center justify-center gap-2 rounded-lg border border-[var(--border-strong)] bg-[var(--bg-canvas)] py-2.5 text-xs font-bold text-[var(--ink-primary)] transition hover:border-[var(--accent)] hover:text-[var(--accent)]"
+                  >
+                    <Trophy className="h-3.5 w-3.5" />
+                    {isLoggedIn ? `الدخول لمسار ${track.short_title}` : `ابدأ مسار ${track.short_title}`}
+                  </Link>
+                </div>
+              );
+            })}
           </div>
         </div>
       </section>
