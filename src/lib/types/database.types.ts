@@ -603,6 +603,7 @@ export type Database = {
           question_text: string
           reviewed_at: string | null
           reviewed_by: string | null
+          score: number | null
           status: string
           student_answer: string
           student_name: string
@@ -619,6 +620,7 @@ export type Database = {
           question_text: string
           reviewed_at?: string | null
           reviewed_by?: string | null
+          score?: number | null
           status?: string
           student_answer: string
           student_name?: string
@@ -634,6 +636,7 @@ export type Database = {
           question_text?: string
           reviewed_at?: string | null
           reviewed_by?: string | null
+          score?: number | null
           status?: string
           student_answer?: string
           student_name?: string
@@ -662,6 +665,15 @@ export type Database = {
       [_ in never]: never
     }
     Functions: {
+      admin_grade_written_submission: {
+        Args: {
+          p_feedback: string
+          p_score: number
+          p_status: string
+          p_submission_id: number
+        }
+        Returns: Json
+      }
       get_admin_student_analytics: {
         Args: Record<PropertyKey, never>
         Returns: {

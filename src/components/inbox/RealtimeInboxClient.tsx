@@ -1,7 +1,8 @@
 'use client';
 
 import React, { useEffect, useState } from 'react';
-import { CheckCheck, CheckCircle2, Clock, Inbox, AlertCircle } from 'lucide-react';
+import Link from 'next/link';
+import { Award, CheckCheck, CheckCircle2, Clock, Inbox, AlertCircle } from 'lucide-react';
 import { toast } from 'sonner';
 import { createClient } from '@/lib/supabase/client';
 
@@ -99,7 +100,7 @@ export function RealtimeInboxClient({
         <div>
           <h1 className="flex items-center gap-2 text-2xl font-extrabold">
             <Inbox className="h-6 w-6 text-[var(--accent)]" />
-            صندوق الوارد الفوري (Realtime Inbox)
+            صندوق الوارد الفوري
           </h1>
           <p className="text-xs text-[var(--ink-secondary)]">
             {unreadCount > 0
@@ -238,6 +239,15 @@ export function RealtimeInboxClient({
                   <div className="rounded-md border-r-2 border-[var(--accent)] bg-[var(--bg-elevated)] p-2.5 text-xs text-[var(--ink-primary)]">
                     <strong>رد المشرف:</strong> {sub.admin_feedback}
                   </div>
+                )}
+                {sub.status === 'approved' && (sub.admin_score ?? 0) >= 60 && (
+                  <Link
+                    href={`/certificates/${sub.track_id}`}
+                    className="mt-2.5 inline-flex items-center gap-1.5 rounded-lg border border-emerald-500/40 bg-[var(--success-subtle)] px-3 py-1.5 text-[11px] font-extrabold text-[var(--success)]"
+                  >
+                    <Award className="h-3.5 w-3.5" />
+                    عرض شهادة المسار المعتمدة
+                  </Link>
                 )}
               </div>
             ))

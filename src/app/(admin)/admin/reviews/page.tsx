@@ -59,52 +59,24 @@ export default function AdminReviewsPage() {
     setSendingId(sub.id);
     try {
       const supabase = createClient();
-      const { data: uData } = await supabase.auth.getUser();
-      const adminId = uData.user?.id || null;
-      const { data: prof } = adminId
-        ? await supabase.from('profiles').select('full_name').eq('id', adminId).maybeSingle()
-        : { data: null };
-      const senderName = prof?.full_name || 'مشرف أكاديمية كود عريش';
-
-      const { error: updErr } = await supabase
-        .from('written_submissions')
-        .update({
-          status: d.status,
-          admin_score: d.score,
-          admin_feedback: d.feedback.trim(),
-          reviewed_by: adminId,
-          reviewed_at: new Date().toISOString(),
-        })
-        .eq('id', sub.id);
-
-      if (updErr) {
-        toast.error(updErr.message);
-        return;
-      }
-
-      const subject =
-        d.status === 'approved'
-          ? `تم قبول إجابتك ✓ — مسار ${sub.track_id.toUpperCase()}`
-          : `ملاحظات مراجعة على إجابتك — مسار ${sub.track_id.toUpperCase()}`;
-
-      const body = `السؤال: ${sub.question_text}\n\nتعقيب المشرف:\n${d.feedback.trim()}\n\nالدرجة الممنوحة: ${d.score}%`;
-
-      const { error: msgErr } = await supabase.from('student_inbox').insert({
-        user_id: sub.user_id,
-        submission_id: sub.id,
-        sender_name: senderName,
-        subject,
-        body,
-        status_tag: d.status,
-        is_read: false,
+      const clampedScore = Math.max(0, Math.min(100, Math.round(Number(d.score) || 0)));
+      const { error: rpcErr } = await supabase.rpc('admin_grade_written_submission', {
+        p_submission_id: sub.id,
+        p_status: d.status,
+        p_score: clampedScore,
+        p_feedback: d.feedback.trim(),
       });
 
-      if (msgErr) {
-        toast.error(msgErr.message);
+      if (rpcErr) {
+        toast.error(rpcErr.message);
         return;
       }
 
-      toast.success(`تم إرسال التقييم والرد لصندوق وارد ${sub.student_name} فورياً ✓`);
+      toast.success(
+        d.status === 'approved' && clampedScore >= 60
+          ? `تم اعتماد التقدير (${clampedScore}%) وتفعيل شهادة المسار وإرسال الرد لـ ${sub.student_name} ✓`
+          : `تم إرسال التقييم (${clampedScore}%) والرد لصندوق وارد ${sub.student_name} فورياً ✓`
+      );
       loadSubmissions();
     } finally {
       setSendingId(null);
@@ -177,28 +149,38 @@ export default function AdminReviewsPage() {
                 </div>
 
                 <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
-                  <select
-                    value={d.status}
-                    onChange={(e) =>
-                      setDrafts((p) => ({ ...p, [sub.id]: { ...d, status: e.target.value } }))
-                    }
-                    className="rounded-lg border border-[var(--border-strong)] bg-[var(--bg-canvas)] px-3 py-2 text-xs font-bold"
-                  >
-                    <option value="approved">مقبول وممتاز (Approved)</option>
-                    <option value="needs_revision">مطلوب مراجعة وتعديل (Needs Revision)</option>
-                  </select>
+                  <div>
+                    <label className="mb-1 block text-[11px] font-semibold text-[var(--ink-secondary)]">
+                      حالة المراجعة
+                    </label>
+                    <select
+                      value={d.status}
+                      onChange={(e) =>
+                        setDrafts((p) => ({ ...p, [sub.id]: { ...d, status: e.target.value } }))
+                      }
+                      className="w-full rounded-lg border border-[var(--border-strong)] bg-[var(--bg-canvas)] px-3 py-2 text-xs font-bold"
+                    >
+                      <option value="approved">مقبول ومعتمد (يفتح الشهادة من 60% فأكثر)</option>
+                      <option value="needs_revision">مطلوب مراجعة وتعديل</option>
+                    </select>
+                  </div>
 
-                  <input
-                    type="number"
-                    min={0}
-                    max={100}
-                    value={d.score}
-                    onChange={(e) =>
-                      setDrafts((p) => ({ ...p, [sub.id]: { ...d, score: Number(e.target.value) } }))
-                    }
-                    placeholder="الدرجة (0-100)"
-                    className="tnum rounded-lg border border-[var(--border-strong)] bg-[var(--bg-canvas)] px-3 py-2 text-xs font-bold"
-                  />
+                  <div>
+                    <label className="mb-1 block text-[11px] font-semibold text-[var(--ink-secondary)]">
+                      الدرجة الرقمية الممنوحة (0 – 100%)
+                    </label>
+                    <input
+                      type="number"
+                      min={0}
+                      max={100}
+                      value={d.score}
+                      onChange={(e) =>
+                        setDrafts((p) => ({ ...p, [sub.id]: { ...d, score: Number(e.target.value) } }))
+                      }
+                      placeholder="الدرجة (0-100)"
+                      className="tnum w-full rounded-lg border border-[var(--border-strong)] bg-[var(--bg-canvas)] px-3 py-2 text-xs font-bold"
+                    />
+                  </div>
                 </div>
 
                 <textarea
@@ -207,7 +189,7 @@ export default function AdminReviewsPage() {
                   onChange={(e) =>
                     setDrafts((p) => ({ ...p, [sub.id]: { ...d, feedback: e.target.value } }))
                   }
-                  placeholder="اكتب تعقيبك أو ملاحظاتك للطالب — سيصل فوراً لصندوق الوارد (Realtime Inbox)..."
+                  placeholder="اكتب تعقيبك أو ملاحظاتك للطالب — سيصل فوراً لصندوق الوارد مع التقدير المعتمد..."
                   className="w-full rounded-lg border border-[var(--border-strong)] bg-[var(--bg-canvas)] p-3 text-xs"
                 />
 

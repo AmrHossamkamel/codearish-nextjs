@@ -1,7 +1,8 @@
 'use client';
 
 import React, { useEffect, useState } from 'react';
-import { Trash2, UploadCloud, Video } from 'lucide-react';
+import { useRouter } from 'next/navigation';
+import { Pencil, Trash2, UploadCloud, Video, X } from 'lucide-react';
 import { toast } from 'sonner';
 import { createClient } from '@/lib/supabase/client';
 
@@ -16,11 +17,13 @@ interface VideoRow {
 }
 
 export default function AdminVideosPage() {
+  const router = useRouter();
   const [tracks, setTracks] = useState<Array<{ id: string; short_title: string }>>([]);
   const [lessons, setLessons] = useState<Array<{ id: string; track_id: string; title: string }>>([]);
   const [videos, setVideos] = useState<VideoRow[]>([]);
   const [filterTrack, setFilterTrack] = useState('');
 
+  const [editingId, setEditingId] = useState<number | null>(null);
   const [trackId, setTrackId] = useState('');
   const [lessonId, setLessonId] = useState('');
   const [title, setTitle] = useState('');
@@ -50,6 +53,23 @@ export default function AdminVideosPage() {
     loadAll();
   }, []);
 
+  function startEdit(v: VideoRow) {
+    setEditingId(v.id);
+    setTrackId(v.track_id);
+    setLessonId(v.lesson_id || '');
+    setTitle(v.title);
+    setVideoSrc(v.video_src);
+    setDurationLabel(v.duration_label || '3:00');
+  }
+
+  function resetForm() {
+    setEditingId(null);
+    setLessonId('');
+    setTitle('');
+    setVideoSrc('');
+    setDurationLabel('3:00');
+  }
+
   async function handleFileUpload(file: File | null) {
     if (!file) return;
     if (file.size > 50 * 1024 * 1024) {
@@ -60,7 +80,7 @@ export default function AdminVideosPage() {
     try {
       const supabase = createClient();
       const ext = (file.name.split('.').pop() || 'mp4').toLowerCase();
-      const path = `${trackId}/${Date.now()}-${Math.random().toString(36).slice(2, 7)}.${ext}`;
+      const path = `${trackId || 'general'}/${Date.now()}-${Math.random().toString(36).slice(2, 7)}.${ext}`;
       const { error } = await supabase.storage
         .from('course-videos')
         .upload(path, file, { contentType: file.type || 'video/mp4', upsert: true });
@@ -71,7 +91,7 @@ export default function AdminVideosPage() {
       const { data: pub } = supabase.storage.from('course-videos').getPublicUrl(path);
       setVideoSrc(pub.publicUrl);
       if (!title) setTitle(file.name.replace(/\.[^.]+$/, ''));
-      toast.success('تم رفع الفيديو بنجاح! اضغط «حفظ الفيديو» الآن.');
+      toast.success('تم رفع الفيديو بنجاح! اضغط «حفظ» الآن.');
     } finally {
       setUploading(false);
     }
@@ -79,28 +99,42 @@ export default function AdminVideosPage() {
 
   async function handleSave(e: React.FormEvent) {
     e.preventDefault();
-    if (!title.trim() || !videoSrc.trim()) return;
+    if (!title.trim() || !videoSrc.trim() || !trackId) return;
     setSaving(true);
     try {
       const supabase = createClient();
-      const countInTrack = videos.filter((v) => v.track_id === trackId).length;
-      const { error } = await supabase.from('track_videos').insert({
+      const payload = {
         track_id: trackId,
         lesson_id: lessonId || null,
         title: title.trim(),
         video_src: videoSrc.trim(),
         duration_label: durationLabel.trim() || '3:00',
-        sort_order: countInTrack + 1,
-      });
-      if (error) {
-        toast.error(error.message);
-        return;
+      };
+
+      if (editingId !== null) {
+        const { error } = await supabase.from('track_videos').update(payload).eq('id', editingId);
+        if (error) {
+          toast.error(error.message);
+          return;
+        }
+        toast.success('تم تحديث بيانات الفيديو بنجاح!');
+      } else {
+        const countInTrack = videos.filter((v) => v.track_id === trackId).length;
+        const { error } = await supabase.from('track_videos').insert({
+          ...payload,
+          sort_order: countInTrack + 1,
+        });
+        if (error) {
+          toast.error(error.message);
+          return;
+        }
+        toast.success('تمت إضافة الفيديو إلى قائمة المسار بنجاح!');
       }
-      toast.success('تمت إضافة الفيديو إلى قائمة المسار بنجاح!');
-      setTitle('');
-      setVideoSrc('');
+
       setFilterTrack(trackId);
-      loadAll();
+      resetForm();
+      await loadAll();
+      router.refresh();
     } finally {
       setSaving(false);
     }
@@ -112,7 +146,9 @@ export default function AdminVideosPage() {
     const { error } = await supabase.from('track_videos').delete().eq('id', id);
     if (!error) {
       toast.success('تم حذف الفيديو');
-      loadAll();
+      if (editingId === id) resetForm();
+      await loadAll();
+      router.refresh();
     }
   }
 
@@ -125,10 +161,22 @@ export default function AdminVideosPage() {
         onSubmit={handleSave}
         className="space-y-4 rounded-xl border border-[var(--border-strong)] bg-[var(--bg-surface)] p-5 lg:col-span-5"
       >
-        <h2 className="flex items-center gap-2 text-base font-extrabold">
-          <Video className="h-4 w-4 text-[var(--accent)]" />
-          إضافة فيديو جديد (بلا حد أقصى)
-        </h2>
+        <div className="flex items-center justify-between gap-2">
+          <h2 className="flex items-center gap-2 text-base font-extrabold">
+            <Video className="h-4 w-4 text-[var(--accent)]" />
+            {editingId !== null ? 'تعديل فيديو حالي' : 'إضافة فيديو جديد (بلا حد أقصى)'}
+          </h2>
+          {editingId !== null && (
+            <button
+              type="button"
+              onClick={resetForm}
+              className="inline-flex items-center gap-1 rounded-md border border-[var(--border-strong)] px-2 py-1 text-[11px] font-bold text-[var(--ink-secondary)] hover:text-[var(--ink-primary)]"
+            >
+              <X className="h-3 w-3" />
+              إلغاء
+            </button>
+          )}
+        </div>
 
         <div className="grid grid-cols-2 gap-3">
           <div>
@@ -210,7 +258,7 @@ export default function AdminVideosPage() {
             required
             value={videoSrc}
             onChange={(e) => setVideoSrc(e.target.value)}
-            placeholder="assets/videos/html-lesson.mp4 أو https://..."
+            placeholder="assets/videos/lesson.mp4 أو https://..."
             className="font-mono-code ltr w-full rounded-lg border border-[var(--border-strong)] bg-[var(--bg-canvas)] px-3 py-2 text-xs"
           />
         </div>
@@ -220,7 +268,7 @@ export default function AdminVideosPage() {
           disabled={saving || uploading}
           className="w-full rounded-lg bg-[var(--accent)] py-2.5 text-xs font-extrabold text-[var(--accent-ink)] disabled:opacity-60"
         >
-          {saving ? 'جاري الحفظ...' : 'حفظ الفيديو في قائمة المسار'}
+          {saving ? 'جاري الحفظ...' : editingId !== null ? 'حفظ تعديلات الفيديو' : 'حفظ الفيديو في قائمة المسار'}
         </button>
       </form>
 
@@ -250,7 +298,11 @@ export default function AdminVideosPage() {
             filtered.map((v) => (
               <div
                 key={v.id}
-                className="flex items-center justify-between gap-3 rounded-lg border border-[var(--border-hairline)] bg-[var(--bg-canvas)] p-3"
+                className={`flex items-center justify-between gap-3 rounded-lg border bg-[var(--bg-canvas)] p-3 ${
+                  editingId === v.id
+                    ? 'border-[var(--accent)]'
+                    : 'border-[var(--border-hairline)]'
+                }`}
               >
                 <div className="min-w-0">
                   <div className="truncate text-xs font-bold">{v.title}</div>
@@ -258,14 +310,24 @@ export default function AdminVideosPage() {
                     {v.duration_label} · {v.video_src}
                   </div>
                 </div>
-                <button
-                  type="button"
-                  onClick={() => handleDelete(v.id)}
-                  className="shrink-0 rounded-lg border border-red-500/30 bg-[var(--danger-subtle)] p-2 text-[var(--danger)]"
-                  aria-label="حذف الفيديو"
-                >
-                  <Trash2 className="h-3.5 w-3.5" />
-                </button>
+                <div className="flex shrink-0 items-center gap-1.5">
+                  <button
+                    type="button"
+                    onClick={() => startEdit(v)}
+                    className="rounded-lg border border-[var(--border-strong)] p-2 text-[var(--ink-secondary)] hover:border-[var(--accent)] hover:text-[var(--accent)]"
+                    aria-label={`تعديل ${v.title}`}
+                  >
+                    <Pencil className="h-3.5 w-3.5" />
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => handleDelete(v.id)}
+                    className="rounded-lg border border-red-500/30 bg-[var(--danger-subtle)] p-2 text-[var(--danger)]"
+                    aria-label="حذف الفيديو"
+                  >
+                    <Trash2 className="h-3.5 w-3.5" />
+                  </button>
+                </div>
               </div>
             ))
           )}
