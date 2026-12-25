@@ -163,8 +163,13 @@ export function RealtimeInboxClient({
                         جديد
                       </span>
                     )}
-                    <span className="text-[11px] text-[var(--ink-muted)]">
-                      {msg.sender_name} · {new Date(msg.created_at).toLocaleString('ar-EG')}
+                    <span suppressHydrationWarning className="text-[11px] text-[var(--ink-muted)]">
+                      {msg.sender_name} ·{' '}
+                      {new Date(msg.created_at).toLocaleString('ar-EG', {
+                        timeZone: 'Africa/Cairo',
+                        dateStyle: 'medium',
+                        timeStyle: 'short',
+                      })}
                     </span>
                   </div>
 

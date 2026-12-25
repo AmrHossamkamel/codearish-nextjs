@@ -138,8 +138,12 @@ export default function AdminReviewsPage() {
                         : 'قيد المراجعة'}
                     </span>
                   </div>
-                  <span className="text-[11px] text-[var(--ink-muted)]">
-                    {new Date(sub.created_at).toLocaleString('ar-EG')}
+                  <span suppressHydrationWarning className="text-[11px] text-[var(--ink-muted)]">
+                    {new Date(sub.created_at).toLocaleString('ar-EG', {
+                      timeZone: 'Africa/Cairo',
+                      dateStyle: 'medium',
+                      timeStyle: 'short',
+                    })}
                   </span>
                 </div>
 

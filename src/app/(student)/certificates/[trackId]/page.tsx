@@ -52,6 +52,7 @@ export default async function CertificatePage({
       trackTitle={trackRes.data?.title || trackId}
       percentage={res.percentage}
       completedDate={new Date(res.completed_at).toLocaleDateString('ar-EG', {
+        timeZone: 'Africa/Cairo',
         year: 'numeric',
         month: 'long',
         day: 'numeric',

@@ -279,8 +279,10 @@ export default async function DashboardPage({
                 >
                   <div className="min-w-0">
                     <div className="truncate text-xs font-bold">{msg.subject}</div>
-                    <div className="mt-0.5 text-[11px] text-[var(--ink-muted)]">
-                      {new Date(msg.created_at).toLocaleDateString('ar-EG')}
+                    <div suppressHydrationWarning className="mt-0.5 text-[11px] text-[var(--ink-muted)]">
+                      {new Date(msg.created_at).toLocaleDateString('ar-EG', {
+                        timeZone: 'Africa/Cairo',
+                      })}
                     </div>
                   </div>
                   {!msg.is_read && (
