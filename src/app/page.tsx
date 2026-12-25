@@ -14,6 +14,7 @@ import {
 import { createClient } from '@/lib/supabase/server';
 import { ThemeToggleButton } from '@/components/layout/ThemeToggleButton';
 import { LiveMiniLab } from '@/components/landing/LiveMiniLab';
+import { BrandLogo } from '@/components/ui/BrandLogo';
 
 export const dynamic = 'force-dynamic';
 
@@ -32,16 +33,8 @@ export default async function LandingPage() {
       {/* Topbar */}
       <header className="sticky top-0 z-30 border-b border-[var(--border-hairline)] bg-[var(--bg-canvas)]/90 backdrop-blur-md">
         <div className="mx-auto flex h-16 max-w-7xl items-center justify-between gap-4 px-4 sm:px-6">
-          <Link href="/" className="flex items-center gap-3">
-            <span className="flex h-9 w-9 items-center justify-center rounded-lg border-2 border-[var(--accent)] bg-[var(--bg-surface)] font-mono-code text-sm font-extrabold text-[var(--accent)]">
-              &lt;/&gt;
-            </span>
-            <div>
-              <div className="text-sm font-bold sm:text-base">أكاديمية كود عريش</div>
-              <div className="text-[11px] text-[var(--ink-muted)]">
-                كلية الحاسبات والمعلومات · جامعة العريش
-              </div>
-            </div>
+          <Link href="/" className="flex items-center">
+            <BrandLogo size="md" />
           </Link>
 
           <nav className="hidden items-center gap-6 text-sm font-medium text-[var(--ink-secondary)] md:flex">
@@ -91,7 +84,7 @@ export default async function LandingPage() {
           <div className="lg:col-span-6">
             <div className="mb-4 inline-flex items-center gap-2 rounded-full border border-[var(--accent)]/40 bg-[var(--accent-subtle)] px-3.5 py-1 text-xs font-bold text-[var(--accent)]">
               <Sparkles className="h-3.5 w-3.5" />
-              <span>الإصدار v6.0 · Next.js App Router + Monaco IDE + 18 فيديو استوديو HD</span>
+              <span>المنصة التعليمية الرسمية · كلية الحاسبات والمعلومات — جامعة العريش</span>
             </div>
 
             <h1 className="mb-5 text-3xl font-extrabold leading-tight tracking-tight sm:text-5xl">
@@ -102,9 +95,9 @@ export default async function LandingPage() {
 
             <p className="mb-7 max-w-xl text-sm leading-relaxed text-[var(--ink-secondary)] sm:text-base">
               منصة تعليمية تفاعلية متكاملة لطلاب كلية الحاسبات والمعلومات بجامعة العريش — تجمع بين{' '}
-              <strong className="text-[var(--ink-primary)]">18 فيديو شرح استوديو تفاعلي بالسبورة والكود الحي</strong>،{' '}
-              ومحرر <strong className="text-[var(--ink-primary)]">Monaco (VS Code)</strong>، و12 تحدياً ذاتي التصحيح،{' '}
-              واختبارات بمراجعة مشرف فورية، وشهادة رسمية بـ QR Code.
+              <strong className="text-[var(--ink-primary)]">18 درس فيديو عالي الجودة بالسبورة والكود الحي</strong>،{' '}
+              ومعمل كود احترافي بالإكمال التلقائي، و12 تحدياً ذاتي التصحيح،{' '}
+              واختبارات بمراجعة مشرف فورية، وشهادات إتمام رسمية برمز QR.
             </p>
 
             <div className="flex flex-wrap items-center gap-3">
@@ -151,7 +144,7 @@ export default async function LandingPage() {
       <section id="features" className="mx-auto max-w-7xl px-4 py-16 sm:px-6">
         <div className="mb-10 max-w-2xl">
           <h2 className="mb-2 text-2xl font-extrabold sm:text-3xl">
-            لماذا «كود عريش v6.0» منصة عملية حقيقية؟
+            لماذا «أكاديمية كود عريش» منصة عملية حقيقية؟
           </h2>
           <p className="text-sm text-[var(--ink-secondary)]">
             صُممت المنصة لتتجاوز الشرح النظري التقليدي إلى بيئة هندسية كاملة للتطبيق والتقييم والمتابعة.
@@ -162,12 +155,12 @@ export default async function LandingPage() {
           {[
             {
               icon: PlayCircle,
-              title: '18 فيديو استوديو بالسبورة والكود الحي',
-              desc: '6 دروس كاملة لكل مسار (HTML5 / CSS3 / JS) بمشغّل مخصّص يدعم السرعة وحفظ آخر ثانية ومصادر WebM+MP4.',
+              title: '18 درس فيديو بالسبورة والكود الحي',
+              desc: '6 دروس كاملة لكل مسار (HTML5 / CSS3 / JS) بمشغّل مخصّص يدعم التحكم بالسرعة وحفظ آخر ثانية تلقائياً.',
             },
             {
               icon: Terminal,
-              title: 'محرّر Monaco (محرك VS Code الحقيقي)',
+              title: 'معمل كود احترافي بالمعاينة الحية',
               desc: 'إكمال تلقائي ذكي، تلوين أخطاء فوري، معاينة Desktop/Mobile، وحدة Console حية، وحفظ ومشاركة الأكواد سحابياً.',
             },
             {
@@ -178,7 +171,7 @@ export default async function LandingPage() {
             {
               icon: Inbox,
               title: 'اختبارات هجينة + صندوق وارد فوري',
-              desc: 'أسئلة MCQ بتصحيح تلقائي + أسئلة مقالية يراجعها المشرف وتصل ردوده لحظياً عبر Supabase Realtime.',
+              desc: 'أسئلة اختيار من متعدد بتصحيح تلقائي + أسئلة مقالية يراجعها المشرف وتصل ردوده إليك لحظياً.',
             },
             {
               icon: Award,
@@ -187,7 +180,7 @@ export default async function LandingPage() {
             },
             {
               icon: ShieldCheck,
-              title: 'لوحة مشرف وتحليلات Recharts',
+              title: 'لوحة إدارة شاملة وتحليلات فورية',
               desc: 'إضافة مسارات وفيديوهات وأسئلة بلا حد أقصى، ومراجعة إجابات الطلاب وتصدير تقارير CSV.',
             },
           ].map((f) => (
@@ -262,8 +255,13 @@ export default async function LandingPage() {
         </div>
       </section>
 
-      <footer className="border-t border-[var(--border-hairline)] py-8 text-center text-xs text-[var(--ink-muted)]">
-        أكاديمية كود عريش (CodeArish v6.0 · Next.js Enterprise LMS) · كلية الحاسبات والمعلومات — جامعة العريش
+      <footer className="border-t border-[var(--border-hairline)] py-8">
+        <div className="mx-auto flex max-w-7xl flex-col items-center justify-between gap-4 px-4 sm:flex-row sm:px-6">
+          <BrandLogo size="sm" />
+          <div className="text-xs text-[var(--ink-muted)]">
+            © {new Date().getFullYear()} أكاديمية كود عريش · كلية الحاسبات والمعلومات — جامعة العريش. جميع الحقوق محفوظة.
+          </div>
+        </div>
       </footer>
     </div>
   );

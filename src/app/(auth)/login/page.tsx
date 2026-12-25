@@ -62,7 +62,7 @@ function LoginFormInner() {
       <div className="mb-6">
         <h1 className="mb-1.5 text-xl font-extrabold">تسجيل الدخول إلى لوحتك</h1>
         <p className="text-xs text-[var(--ink-secondary)]">
-          ادخل بحسابك للوصول إلى الدروس، معمل Monaco IDE، والاختبارات.
+          ادخل بحسابك للوصول إلى الدروس، معمل الكود الحي، والاختبارات.
         </p>
       </div>
 

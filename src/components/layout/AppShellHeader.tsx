@@ -18,6 +18,7 @@ import {
 import { toast } from 'sonner';
 import { createClient } from '@/lib/supabase/client';
 import { ThemeToggleButton } from '@/components/layout/ThemeToggleButton';
+import { BrandLogo } from '@/components/ui/BrandLogo';
 
 interface AppShellHeaderProps {
   userId: string;
@@ -110,16 +111,13 @@ export function AppShellHeader({
     <header className="sticky top-0 z-30 border-b border-[var(--border-hairline)] bg-[var(--bg-canvas)]/95 backdrop-blur-md">
       <div className="mx-auto flex h-16 max-w-7xl items-center justify-between gap-2 px-3 sm:px-6">
         <div className="flex min-w-0 items-center gap-2.5">
-          <Link href="/dashboard" className="flex shrink-0 items-center gap-2.5">
-            <span className="flex h-9 w-9 items-center justify-center rounded-lg border-2 border-[var(--accent)] bg-[var(--bg-surface)] font-mono-code text-sm font-extrabold text-[var(--accent)]">
-              &lt;/&gt;
-            </span>
-            <div className="hidden sm:block">
-              <div className="text-sm font-extrabold leading-tight">كود عريش</div>
-              <div className="text-[11px] text-[var(--ink-muted)]">
-                {isAdmin ? 'مشرف المحتوى (Admin)' : 'مساحة الطالب'}
-              </div>
-            </div>
+          <Link href="/dashboard" className="flex shrink-0 items-center">
+            <BrandLogo
+              size="sm"
+              title="كود عريش"
+              subtitle={isAdmin ? 'إدارة الأكاديمية' : 'مساحة الطالب'}
+              hideWordmarkOnMobile
+            />
           </Link>
         </div>
 

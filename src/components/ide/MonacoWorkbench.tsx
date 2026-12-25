@@ -37,9 +37,9 @@ interface MonacoWorkbenchProps {
 const PRESETS = [
   {
     name: 'بطاقة تفاعلية HTML/CSS/JS',
-    html: `<div class="card">\n  <span class="badge">CodeArish Monaco IDE</span>\n  <h1>مرحباً بمبرمجي جامعة العريش</h1>\n  <p id="msg">اضغط على الزر لتشغيل كود JavaScript الحي!</p>\n  <button id="btn">اضغط هنا (+1)</button>\n</div>`,
+    html: `<div class="card">\n  <span class="badge">معمل كود عريش</span>\n  <h1>مرحباً بمبرمجي جامعة العريش</h1>\n  <p id="msg">اضغط على الزر لتشغيل كود JavaScript الحي!</p>\n  <button id="btn">اضغط هنا (+1)</button>\n</div>`,
     css: `body { font-family: sans-serif; direction: rtl; background: #0C0E12; color: #F3F4F0; padding: 24px; }\n.card { max-width: 420px; margin: 0 auto; background: #14171F; border: 1.5px solid #F5A623; border-radius: 14px; padding: 22px; }\n.badge { background: rgba(245,166,35,0.16); color: #F5A623; padding: 4px 10px; border-radius: 6px; font-size: 12px; font-weight: 700; }\nbutton { background: #F5A623; color: #0C0E12; border: 0; padding: 10px 18px; border-radius: 8px; font-weight: 800; cursor: pointer; margin-top: 10px; }`,
-    js: `let clicks = 0;\nconst btn = document.getElementById('btn');\nconst msg = document.getElementById('msg');\nbtn.addEventListener('click', () => {\n  clicks += 1;\n  msg.textContent = \`رائع! عدد الضغطات الآن: \${clicks}\`;\n  console.log('Button clicked:', clicks);\n});\nconsole.log('Monaco Playground ready!');`,
+    js: `let clicks = 0;\nconst btn = document.getElementById('btn');\nconst msg = document.getElementById('msg');\nbtn.addEventListener('click', () => {\n  clicks += 1;\n  msg.textContent = \`رائع! عدد الضغطات الآن: \${clicks}\`;\n  console.log('Button clicked:', clicks);\n});\nconsole.log('معمل كود عريش جاهز!');`,
   },
   {
     name: 'تخطيط Flexbox Navbar',
@@ -255,7 +255,7 @@ export function MonacoWorkbench({
                 </button>
               ))}
             </div>
-            <span className="font-mono-code text-[11px] text-[var(--ink-muted)]">Monaco VS Code</span>
+            <span className="font-mono-code text-[11px] text-[var(--ink-muted)]">CodeArish Editor</span>
           </div>
 
           <div className="ltr h-[430px] w-full">
@@ -311,7 +311,7 @@ export function MonacoWorkbench({
 
           <div className="flex flex-1 items-center justify-center bg-[#090B10] p-2">
             <iframe
-              title="معاينة معمل Monaco"
+              title="معاينة معمل الكود الحي"
               sandbox="allow-scripts"
               srcDoc={srcDoc}
               className="h-[295px] rounded-lg border border-[var(--border-hairline)] bg-[#0C0E12] transition-all"

@@ -86,7 +86,7 @@ export default async function StudentLayout({ children }: { children: React.Reac
       <CommandPalette items={commandItems} isAdmin={isAdmin} />
       <main className="mx-auto w-full max-w-7xl flex-1 px-4 py-6 sm:px-6">{children}</main>
       <footer className="border-t border-[var(--border-hairline)] py-5 text-center text-xs text-[var(--ink-muted)]">
-        أكاديمية كود عريش (CodeArish v6.0 · Next.js Enterprise) · كلية الحاسبات والمعلومات — جامعة العريش
+        أكاديمية كود عريش · كلية الحاسبات والمعلومات — جامعة العريش
       </footer>
     </div>
   );

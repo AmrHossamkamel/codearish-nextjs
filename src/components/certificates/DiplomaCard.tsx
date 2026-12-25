@@ -2,7 +2,8 @@
 
 import React from 'react';
 import { QRCodeSVG } from 'qrcode.react';
-import { Award, Printer } from 'lucide-react';
+import { Printer } from 'lucide-react';
+import { BrandLogoMark } from '@/components/ui/BrandLogo';
 
 interface DiplomaCardProps {
   studentName: string;
@@ -38,8 +39,8 @@ export function DiplomaCard({
         id="diploma-print-area"
         className="rounded-2xl border-2 border-[var(--accent)] bg-[var(--bg-surface)] p-8 text-center shadow-2xl sm:p-12"
       >
-        <div className="mx-auto mb-4 flex h-16 w-16 items-center justify-center rounded-full border-2 border-[var(--accent)] bg-[var(--accent-subtle)] text-[var(--accent)]">
-          <Award className="h-8 w-8" />
+        <div className="mx-auto mb-4 flex justify-center">
+          <BrandLogoMark size="xl" />
         </div>
 
         <div className="mb-2 inline-block rounded-full border border-[var(--accent)]/40 bg-[var(--accent-subtle)] px-4 py-1 text-xs font-extrabold text-[var(--accent)]">

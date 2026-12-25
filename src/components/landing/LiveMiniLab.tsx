@@ -5,7 +5,7 @@ import { Play, RotateCcw } from 'lucide-react';
 
 const DEFAULT_HTML = `<div style="font-family:sans-serif;direction:rtl;background:#14171F;color:#F3F4F0;padding:20px;border-radius:12px;border:1px solid #F5A623;">
   <span style="font-size:11px;color:#F5A623;font-weight:700;">LIVE STUDIO PREVIEW</span>
-  <h2 style="margin:6px 0;font-size:20px;">أهلاً بك في كود عريش v6.0</h2>
+  <h2 style="margin:6px 0;font-size:20px;">أهلاً بك في أكاديمية كود عريش</h2>
   <p style="color:#A6B0C2;font-size:13px;margin:0 0 12px;">جرّب تعديل هذا الكود واضغط تشغيل لترى التغيير فوراً!</p>
   <button onclick="this.textContent='تم التفاعل بنجاح ✓';this.style.background='#10B981'" style="background:#F5A623;color:#0C0E12;border:0;padding:8px 16px;border-radius:7px;font-weight:700;cursor:pointer;">
     اضغط للتجربة

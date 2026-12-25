@@ -23,10 +23,7 @@ export const metadata: Metadata = {
     template: '%s | أكاديمية كود عريش',
   },
   description:
-    'منصة تعليمية تفاعلية متكاملة لتعلّم HTML5 و CSS3 و JavaScript مع 18 فيديو استوديو HD، محرر Monaco (VS Code)، تحديات ذاتية التصحيح، اختبارات، صندوق وارد فوري، وشهادة رسمية — كلية الحاسبات والمعلومات، جامعة العريش.',
-  icons: {
-    icon: "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='60' height='60' x='2' y='2' rx='12' fill='%2314171F' stroke='%23F5A623' stroke-width='4'/%3E%3Cpath d='M24 22 14 32l10 10M40 22l10 10-10 10M35 19l-6 26' fill='none' stroke='%23F5A623' stroke-width='4.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E",
-  },
+    'المنصة التعليمية التفاعلية الرسمية لتعلّم برمجة الويب (HTML5 و CSS3 و JavaScript) — 18 درس فيديو عالي الجودة، معمل كود احترافي، تحديات عملية ذاتية التصحيح، اختبارات، وشهادات إتمام معتمدة بـ QR Code — كلية الحاسبات والمعلومات، جامعة العريش.',
 };
 
 export default function RootLayout({

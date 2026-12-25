@@ -104,7 +104,7 @@ export function RealtimeInboxClient({
           <p className="text-xs text-[var(--ink-secondary)]">
             {unreadCount > 0
               ? `لديك ${unreadCount} رسالة غير مقروءة من المشرف — تصل الردود هنا لحظياً بدون تحديث الصفحة.`
-              : 'كل رسائلك مقروءة — تصلك تعقيبات المشرف هنا فورياً عبر Supabase Realtime.'}
+              : 'كل رسائلك مقروءة — تصلك تعقيبات المشرف هنا فورياً بمجرد مراجعتها.'}
           </p>
         </div>
 

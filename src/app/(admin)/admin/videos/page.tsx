@@ -66,7 +66,7 @@ export default function AdminVideosPage() {
       const { data: pub } = supabase.storage.from('course-videos').getPublicUrl(path);
       setVideoSrc(pub.publicUrl);
       if (!title) setTitle(file.name.replace(/\.[^.]+$/, ''));
-      toast.success('تم رفع الفيديو إلى Supabase Storage بنجاح! اضغط «حفظ الفيديو» الآن.');
+      toast.success('تم رفع الفيديو بنجاح! اضغط «حفظ الفيديو» الآن.');
     } finally {
       setUploading(false);
     }
@@ -186,7 +186,7 @@ export default function AdminVideosPage() {
         <label className="flex cursor-pointer flex-col items-center justify-center gap-1.5 rounded-xl border-2 border-dashed border-[var(--border-strong)] bg-[var(--bg-canvas)] p-4 text-center transition hover:border-[var(--accent)]">
           <UploadCloud className="h-6 w-6 text-[var(--accent)]" />
           <span className="text-xs font-bold">
-            {uploading ? 'جاري رفع الفيديو إلى Supabase Storage...' : 'اضغط لرفع فيديو MP4/WebM من جهازك (حتى 50MB)'}
+            {uploading ? 'جاري رفع الفيديو إلى الخادم السحابي...' : 'اضغط لرفع فيديو MP4/WebM من جهازك (حتى 50MB)'}
           </span>
           <input
             type="file"

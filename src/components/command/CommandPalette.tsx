@@ -67,7 +67,7 @@ export function CommandPalette({
   const baseItems: CommandItem[] = useMemo(() => {
     const nav: CommandItem[] = [
       { id: 'nav-dash', label: 'لوحة الطالب', sublabel: 'ملخص التقدم والدرس التالي', href: '/dashboard', category: 'التنقل', icon: 'dashboard' },
-      { id: 'nav-play', label: 'معمل الكود الحي (Monaco IDE)', sublabel: 'محرر VS Code ومعاينة مباشرة', href: '/playground', category: 'التنقل', icon: 'playground' },
+      { id: 'nav-play', label: 'معمل الكود الحي', sublabel: 'محرر كود احترافي ومعاينة مباشرة', href: '/playground', category: 'التنقل', icon: 'playground' },
       { id: 'nav-inbox', label: 'صندوق الوارد (Inbox)', sublabel: 'ردود وتعقيبات المشرف الفورية', href: '/inbox', category: 'التنقل', icon: 'inbox' },
       { id: 'nav-lb', label: 'لوحة المتصدرين', sublabel: 'ترتيب نقاط XP في الكلية', href: '/leaderboard', category: 'التنقل', icon: 'leaderboard' },
       { id: 'nav-prof', label: 'الملف الشخصي والأمان', sublabel: 'تعديل البيانات وتغيير كلمة المرور', href: '/profile', category: 'الحساب', icon: 'profile' },

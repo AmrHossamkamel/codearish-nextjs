@@ -1,20 +1,15 @@
 import Link from 'next/link';
 import { ArrowRight } from 'lucide-react';
 import { ThemeToggleButton } from '@/components/layout/ThemeToggleButton';
+import { BrandLogo } from '@/components/ui/BrandLogo';
 
 export default function AuthLayout({ children }: { children: React.ReactNode }) {
   return (
     <div className="bg-arch-grid flex min-h-screen flex-col bg-[var(--bg-canvas)] text-[var(--ink-primary)]">
       <header className="border-b border-[var(--border-hairline)] bg-[var(--bg-canvas)]/90 backdrop-blur-md">
         <div className="mx-auto flex h-16 max-w-5xl items-center justify-between px-4">
-          <Link href="/" className="flex items-center gap-3">
-            <span className="flex h-9 w-9 items-center justify-center rounded-lg border-2 border-[var(--accent)] bg-[var(--bg-surface)] font-mono-code text-sm font-extrabold text-[var(--accent)]">
-              &lt;/&gt;
-            </span>
-            <div>
-              <div className="text-sm font-bold">أكاديمية كود عريش</div>
-              <div className="text-[11px] text-[var(--ink-muted)]">كلية الحاسبات والمعلومات · جامعة العريش</div>
-            </div>
+          <Link href="/" className="flex items-center">
+            <BrandLogo size="md" />
           </Link>
 
           <div className="flex items-center gap-2">

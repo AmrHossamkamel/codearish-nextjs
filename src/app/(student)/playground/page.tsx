@@ -22,9 +22,9 @@ export default async function PlaygroundPage({
     .order('updated_at', { ascending: false });
 
   let initialTitle = 'مشروع تفاعلي جديد';
-  let initialHtml = `<div class="card">\n  <span class="badge">CodeArish Monaco IDE</span>\n  <h1>مرحباً بمبرمجي جامعة العريش</h1>\n  <p id="msg">جرّب تعديل الكود واضغط Ctrl+Enter للتشغيل الفوري!</p>\n  <button id="btn">تفاعل الآن (+1)</button>\n</div>`;
+  let initialHtml = `<div class="card">\n  <span class="badge">معمل كود عريش</span>\n  <h1>مرحباً بمبرمجي جامعة العريش</h1>\n  <p id="msg">جرّب تعديل الكود واضغط Ctrl+Enter للتشغيل الفوري!</p>\n  <button id="btn">تفاعل الآن (+1)</button>\n</div>`;
   let initialCss = `body { font-family: sans-serif; direction: rtl; background: #0C0E12; color: #F3F4F0; padding: 24px; }\n.card { max-width: 420px; margin: 0 auto; background: #14171F; border: 1.5px solid #F5A623; border-radius: 14px; padding: 22px; }\n.badge { background: rgba(245,166,35,0.16); color: #F5A623; padding: 4px 10px; border-radius: 6px; font-size: 12px; font-weight: 700; }\nbutton { background: #F5A623; color: #0C0E12; border: 0; padding: 10px 18px; border-radius: 8px; font-weight: 800; cursor: pointer; margin-top: 10px; }`;
-  let initialJs = `let count = 0;\nconst btn = document.getElementById('btn');\nconst msg = document.getElementById('msg');\nbtn.addEventListener('click', () => {\n  count += 1;\n  msg.textContent = \`ممتاز! عدد النقرات: \${count}\`;\n  console.log('Clicked:', count);\n});\nconsole.log('Monaco IDE Ready!');`;
+  let initialJs = `let count = 0;\nconst btn = document.getElementById('btn');\nconst msg = document.getElementById('msg');\nbtn.addEventListener('click', () => {\n  count += 1;\n  msg.textContent = \`ممتاز! عدد النقرات: \${count}\`;\n  console.log('Clicked:', count);\n});\nconsole.log('معمل كود عريش جاهز للعمل!');`;
 
   if (sp.snippet) {
     const found = (snippets || []).find((s) => String(s.id) === sp.snippet);
@@ -51,9 +51,9 @@ export default async function PlaygroundPage({
   return (
     <div className="space-y-4">
       <div>
-        <h1 className="text-2xl font-extrabold">معمل الكود الحي — Monaco IDE (VS Code)</h1>
+        <h1 className="text-2xl font-extrabold">معمل الكود الحي</h1>
         <p className="text-xs text-[var(--ink-secondary)]">
-          محرر كود احترافي بالإكمال التلقائي ومعاينة فورية ووحدة Console وحفظ سحابي في Supabase.
+          محرر كود احترافي بالإكمال التلقائي ومعاينة فورية ووحدة Console وحفظ سحابي لمشاريعك.
         </p>
       </div>
 

@@ -84,7 +84,7 @@ export default async function AdminLayout({ children }: { children: React.ReactN
         <div className="mb-6 flex flex-wrap items-center justify-between gap-4 border-b border-[var(--border-hairline)] pb-5">
           <div>
             <span className="mb-1.5 inline-block rounded-md bg-[var(--accent-subtle)] px-2.5 py-0.5 text-xs font-extrabold text-[var(--accent)]">
-              لوحة المشرف المحمية على السيرفر · Admin Studio v6.0
+              لوحة إدارة الأكاديمية · صلاحية المشرف
             </span>
             <h1 className="text-2xl font-extrabold">إدارة المسارات والمحتوى والتقارير</h1>
           </div>

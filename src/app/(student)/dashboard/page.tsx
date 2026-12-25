@@ -90,7 +90,7 @@ export default async function DashboardPage({
       {sp.confirmed === 'true' && (
         <div className="flex items-center gap-3 rounded-xl border border-emerald-500/40 bg-[var(--success-subtle)] px-4 py-3 text-sm font-bold text-[var(--success)]">
           <CheckCircle2 className="h-5 w-5 shrink-0" />
-          <span>تم تأكيد وتفعيل حسابك بنجاح! مرحباً بك في أكاديمية كود عريش v6.0.</span>
+          <span>تم تأكيد وتفعيل حسابك بنجاح! مرحباً بك في أكاديمية كود عريش.</span>
         </div>
       )}
 
@@ -99,7 +99,7 @@ export default async function DashboardPage({
         <div>
           <span className="mb-2 inline-flex items-center gap-1.5 rounded-md bg-[var(--accent-subtle)] px-2.5 py-0.5 text-xs font-bold text-[var(--accent)]">
             <Sparkles className="h-3.5 w-3.5" />
-            لوحة التحكم الشخصية · CodeArish v6.0
+            لوحة التحكم الشخصية · أكاديمية كود عريش
           </span>
           <h1 className="text-2xl font-extrabold sm:text-3xl">أهلاً بعودتك، {fullName}</h1>
           <p className="mt-1 text-sm text-[var(--ink-secondary)]">
@@ -122,7 +122,7 @@ export default async function DashboardPage({
             className="inline-flex items-center gap-2 rounded-xl border border-[var(--border-strong)] bg-[var(--bg-canvas)] px-4 py-2.5 text-sm font-bold transition hover:border-[var(--accent)]"
           >
             <Code2 className="h-4 w-4 text-[var(--accent)]" />
-            معمل Monaco IDE
+            معمل الكود الحي
           </Link>
           {isAdmin && (
             <Link
@@ -295,7 +295,7 @@ export default async function DashboardPage({
           <div className="mb-3 flex items-center justify-between">
             <h2 className="flex items-center gap-2 text-base font-bold">
               <Trophy className="h-4 w-4 text-[var(--accent)]" />
-              أكوادك المحفوظة سحابياً (Monaco IDE)
+              أكوادك المحفوظة سحابياً
             </h2>
             <Link href="/playground" className="inline-flex items-center gap-1 text-xs font-bold text-[var(--accent)]">
               فتح المعمل <ArrowLeft className="h-3.5 w-3.5" />
@@ -303,7 +303,7 @@ export default async function DashboardPage({
           </div>
           {snippets.length === 0 ? (
             <p className="py-6 text-center text-xs text-[var(--ink-muted)]">
-              لم تحفظ أكواداً بعد — افتح معمل Monaco IDE واحفظ مشاريعك السحابية.
+              لم تحفظ أكواداً بعد — افتح معمل الكود الحي واحفظ مشاريعك السحابية.
             </p>
           ) : (
             <div className="space-y-2.5">

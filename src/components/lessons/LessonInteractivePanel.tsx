@@ -353,7 +353,7 @@ export function LessonInteractivePanel({
                 className="inline-flex items-center gap-1 rounded-md bg-[var(--accent)] px-3 py-1 text-xs font-extrabold text-[var(--accent-ink)]"
               >
                 <Code2 className="h-3.5 w-3.5" />
-                جرّب في معمل Monaco
+                جرّب في معمل الكود الحي
               </Link>
             </div>
           </div>
