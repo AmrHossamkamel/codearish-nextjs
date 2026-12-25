@@ -1,0 +1,21 @@
+{
+  "$schema": "./node_modules/wrangler/config-schema.json",
+  "name": "codearish-next",
+  "main": ".open-next/worker.js",
+  "compatibility_date": "2026-12-17",
+  "compatibility_flags": [
+    "nodejs_compat"
+  ],
+  "assets": {
+    "directory": ".open-next/assets",
+    "binding": "ASSETS"
+  },
+  "vars": {
+    "NEXT_PUBLIC_SUPABASE_URL": "https://nqvnocxyctntevfxycuv.supabase.co",
+    "NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY": "sb_publishable_GIkzlzSaPQyAILJ6iilscQ_PvBWiKWP",
+    "NEXT_PUBLIC_MEDIA_CDN_URL": "https://codearish-lms.pages.dev"
+  },
+  "observability": {
+    "enabled": true
+  }
+}
