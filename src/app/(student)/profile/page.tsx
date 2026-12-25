@@ -15,7 +15,7 @@ export default function ProfilePage() {
   const [role, setRole] = useState('student');
   const [fullName, setFullName] = useState('');
   const [university, setUniversity] = useState('');
-  const [preferredTrack, setPreferredTrack] = useState('html');
+  const [preferredTrack, setPreferredTrack] = useState('');
   const [tracks, setTracks] = useState<Array<{ id: string; title: string }>>([]);
   const [savingInfo, setSavingInfo] = useState(false);
 
@@ -31,7 +31,8 @@ export default function ProfilePage() {
         supabase.auth.getUser(),
         supabase.from('tracks').select('id, title').order('sort_order'),
       ]);
-      if (trData) setTracks(trData);
+      const trackList = trData || [];
+      setTracks(trackList);
       if (!uData.user) return;
       setEmail(uData.user.email || '');
       const { data: prof } = await supabase
@@ -42,7 +43,10 @@ export default function ProfilePage() {
       if (prof) {
         setFullName(prof.full_name || '');
         setUniversity(prof.university || '');
-        setPreferredTrack(prof.preferred_track || 'html');
+        const validPref = trackList.some((t) => t.id === prof.preferred_track)
+          ? prof.preferred_track
+          : trackList[0]?.id || '';
+        setPreferredTrack(validPref);
         setRole(prof.role || 'student');
       }
     })();

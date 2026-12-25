@@ -17,9 +17,9 @@ interface LessonRow {
 export default function AdminLessonsPage() {
   const [tracks, setTracks] = useState<Array<{ id: string; short_title: string }>>([]);
   const [lessons, setLessons] = useState<LessonRow[]>([]);
-  const [filterTrack, setFilterTrack] = useState('html');
+  const [filterTrack, setFilterTrack] = useState('');
 
-  const [trackId, setTrackId] = useState('html');
+  const [trackId, setTrackId] = useState('');
   const [title, setTitle] = useState('');
   const [duration, setDuration] = useState('10 دقائق');
   const [summary, setSummary] = useState('');
@@ -34,7 +34,12 @@ export default function AdminLessonsPage() {
       supabase.from('tracks').select('id, short_title').order('sort_order'),
       supabase.from('lessons').select('id, track_id, title, duration, summary, sort_order').order('sort_order'),
     ]);
-    if (tr.data) setTracks(tr.data);
+    if (tr.data && tr.data.length > 0) {
+      setTracks(tr.data);
+      const firstId = tr.data[0].id;
+      setTrackId((prev) => (prev && tr.data.some((t) => t.id === prev) ? prev : firstId));
+      setFilterTrack((prev) => (prev && tr.data.some((t) => t.id === prev) ? prev : firstId));
+    }
     if (le.data) setLessons(le.data);
   }
 
@@ -63,7 +68,7 @@ export default function AdminLessonsPage() {
         points,
         code_title: codeTitle.trim() || 'مثال عملي',
         code,
-        playground_html: trackId === 'html' ? code : '',
+        playground_html: trackId !== 'css' && trackId !== 'js' ? code : '',
         playground_css: trackId === 'css' ? code : '',
         playground_js: trackId === 'js' ? code : '',
         sort_order: count + 1,
@@ -192,27 +197,33 @@ export default function AdminLessonsPage() {
         </div>
 
         <div className="space-y-2.5">
-          {filtered.map((l) => (
-            <div
-              key={l.id}
-              className="flex items-center justify-between gap-3 rounded-lg border border-[var(--border-hairline)] bg-[var(--bg-canvas)] p-3.5"
-            >
-              <div>
-                <div className="text-xs font-bold">{l.title}</div>
-                <div className="mt-0.5 text-[11px] text-[var(--ink-muted)]">
-                  {l.duration} · {l.summary}
-                </div>
-              </div>
-              <button
-                type="button"
-                onClick={() => handleDelete(l.id)}
-                className="shrink-0 rounded-lg border border-red-500/30 bg-[var(--danger-subtle)] p-2 text-[var(--danger)]"
-                aria-label="حذف الدرس"
-              >
-                <Trash2 className="h-3.5 w-3.5" />
-              </button>
+          {filtered.length === 0 ? (
+            <div className="rounded-lg border border-dashed border-[var(--border-strong)] p-6 text-center text-xs text-[var(--ink-muted)]">
+              لا توجد دروس مضافة لهذا المسار بعد — أضف أول درس من النموذج الجانبي.
             </div>
-          ))}
+          ) : (
+            filtered.map((l) => (
+              <div
+                key={l.id}
+                className="flex items-center justify-between gap-3 rounded-lg border border-[var(--border-hairline)] bg-[var(--bg-canvas)] p-3.5"
+              >
+                <div>
+                  <div className="text-xs font-bold">{l.title}</div>
+                  <div className="mt-0.5 text-[11px] text-[var(--ink-muted)]">
+                    {l.duration} · {l.summary}
+                  </div>
+                </div>
+                <button
+                  type="button"
+                  onClick={() => handleDelete(l.id)}
+                  className="shrink-0 rounded-lg border border-red-500/30 bg-[var(--danger-subtle)] p-2 text-[var(--danger)]"
+                  aria-label="حذف الدرس"
+                >
+                  <Trash2 className="h-3.5 w-3.5" />
+                </button>
+              </div>
+            ))
+          )}
         </div>
       </div>
     </div>

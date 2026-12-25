@@ -14,6 +14,7 @@ import {
 import { createClient } from '@/lib/supabase/server';
 
 export const dynamic = 'force-dynamic';
+export const revalidate = 0;
 
 export default async function DashboardPage({
   searchParams,
@@ -75,7 +76,9 @@ export default async function DashboardPage({
       .reduce((acc, c) => acc + (c.xp_earned || 50), 0) +
     earnedCerts.length * 100;
 
-  const prefTrackId = profile?.preferred_track || tracks[0]?.id || 'html';
+  const prefTrackId = tracks.some((t) => t.id === profile?.preferred_track)
+    ? (profile?.preferred_track as string)
+    : tracks[0]?.id || 'html';
   const prefLessons = lessons.filter((l) => l.track_id === prefTrackId);
   const nextLesson =
     prefLessons.find((l) => !completedSet.has(l.id)) ||
@@ -179,7 +182,7 @@ export default async function DashboardPage({
           <h2 className="text-lg font-extrabold">مساراتك الدراسية</h2>
           <span className="text-xs text-[var(--ink-muted)]">اضغط Ctrl+K للقفز لأي درس فوراً</span>
         </div>
-        <div className="grid grid-cols-1 gap-4 md:grid-cols-3">
+        <div className="grid grid-cols-1 gap-4 md:grid-cols-2 lg:grid-cols-3">
           {tracks.map((track) => {
             const tLessons = lessons.filter((l) => l.track_id === track.id);
             const tDone = tLessons.filter((l) => completedSet.has(l.id)).length;

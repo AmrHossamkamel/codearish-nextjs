@@ -17,7 +17,7 @@ interface TrackOpt {
 function SignupFormInner() {
   const router = useRouter();
   const searchParams = useSearchParams();
-  const preTrack = searchParams.get('track') || 'html';
+  const preTrack = searchParams.get('track') || '';
 
   const [role, setRole] = useState<'student' | 'admin'>('student');
   const [adminCode, setAdminCode] = useState('');
@@ -27,11 +27,7 @@ function SignupFormInner() {
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
   const [confirmPassword, setConfirmPassword] = useState('');
-  const [tracks, setTracks] = useState<TrackOpt[]>([
-    { id: 'html', title: 'أساسيات HTML5' },
-    { id: 'css', title: 'تصميم وتنسيق CSS3' },
-    { id: 'js', title: 'برمجة وتفاعل JavaScript' },
-  ]);
+  const [tracks, setTracks] = useState<TrackOpt[]>([]);
   const [error, setError] = useState<string | null>(null);
   const [loading, setLoading] = useState(false);
   const [pendingEmail, setPendingEmail] = useState<string | null>(null);
@@ -44,7 +40,12 @@ function SignupFormInner() {
       .select('id, title')
       .order('sort_order')
       .then(({ data }) => {
-        if (data && data.length > 0) setTracks(data);
+        if (data && data.length > 0) {
+          setTracks(data);
+          setPreferredTrack((prev) =>
+            prev && data.some((t) => t.id === prev) ? prev : data[0].id
+          );
+        }
       });
   }, []);
 

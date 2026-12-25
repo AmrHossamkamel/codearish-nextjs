@@ -75,7 +75,11 @@ export default async function AdminLayout({ children }: { children: React.ReactN
         isAdmin
         progressPct={progressPct}
         initialUnreadInbox={unreadInboxRes.count || 0}
-        defaultTrackId={profileRes.data?.preferred_track || tracks[0]?.id || 'html'}
+        defaultTrackId={
+          tracks.some((t) => t.id === profileRes.data?.preferred_track)
+            ? (profileRes.data?.preferred_track as string)
+            : tracks[0]?.id || 'html'
+        }
       />
       <CommandPalette items={commandItems} isAdmin />
 

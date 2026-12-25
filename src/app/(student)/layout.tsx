@@ -40,7 +40,9 @@ export default async function StudentLayout({ children }: { children: React.Reac
   const isAdmin = profile?.role === 'admin';
   const tracks = tracksRes.data || [];
   const lessons = lessonsRes.data || [];
-  const defaultTrackId = profile?.preferred_track || tracks[0]?.id || 'html';
+  const defaultTrackId = tracks.some((t) => t.id === profile?.preferred_track)
+    ? (profile?.preferred_track as string)
+    : tracks[0]?.id || 'html';
 
   const totalLessons = lessons.length;
   const completedCount = (progressRes.data || []).length;

@@ -17,6 +17,7 @@ import { LiveMiniLab } from '@/components/landing/LiveMiniLab';
 import { BrandLogo } from '@/components/ui/BrandLogo';
 
 export const dynamic = 'force-dynamic';
+export const revalidate = 0;
 
 interface PublicCatalogStats {
   total_tracks: number;
@@ -249,7 +250,7 @@ export default async function LandingPage() {
             </Link>
           </div>
 
-          <div className="grid grid-cols-1 gap-5 md:grid-cols-3">
+          <div className="grid grid-cols-1 gap-5 md:grid-cols-2 lg:grid-cols-3">
             {trackList.map((track, i) => {
               const tStats = perTrackMap.get(track.id);
               const tVideos = tStats?.video_count ?? 0;

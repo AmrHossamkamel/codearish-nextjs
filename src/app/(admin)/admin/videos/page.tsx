@@ -19,9 +19,9 @@ export default function AdminVideosPage() {
   const [tracks, setTracks] = useState<Array<{ id: string; short_title: string }>>([]);
   const [lessons, setLessons] = useState<Array<{ id: string; track_id: string; title: string }>>([]);
   const [videos, setVideos] = useState<VideoRow[]>([]);
-  const [filterTrack, setFilterTrack] = useState('html');
+  const [filterTrack, setFilterTrack] = useState('');
 
-  const [trackId, setTrackId] = useState('html');
+  const [trackId, setTrackId] = useState('');
   const [lessonId, setLessonId] = useState('');
   const [title, setTitle] = useState('');
   const [videoSrc, setVideoSrc] = useState('');
@@ -36,7 +36,12 @@ export default function AdminVideosPage() {
       supabase.from('lessons').select('id, track_id, title').order('sort_order'),
       supabase.from('track_videos').select('*').order('sort_order'),
     ]);
-    if (tr.data) setTracks(tr.data);
+    if (tr.data && tr.data.length > 0) {
+      setTracks(tr.data);
+      const firstId = tr.data[0].id;
+      setTrackId((prev) => (prev && tr.data.some((t) => t.id === prev) ? prev : firstId));
+      setFilterTrack((prev) => (prev && tr.data.some((t) => t.id === prev) ? prev : firstId));
+    }
     if (le.data) setLessons(le.data);
     if (vi.data) setVideos(vi.data);
   }
@@ -237,27 +242,33 @@ export default function AdminVideosPage() {
         </div>
 
         <div className="space-y-2.5">
-          {filtered.map((v) => (
-            <div
-              key={v.id}
-              className="flex items-center justify-between gap-3 rounded-lg border border-[var(--border-hairline)] bg-[var(--bg-canvas)] p-3"
-            >
-              <div className="min-w-0">
-                <div className="truncate text-xs font-bold">{v.title}</div>
-                <div className="font-mono-code mt-0.5 truncate text-[11px] text-[var(--ink-muted)]">
-                  {v.duration_label} · {v.video_src}
-                </div>
-              </div>
-              <button
-                type="button"
-                onClick={() => handleDelete(v.id)}
-                className="shrink-0 rounded-lg border border-red-500/30 bg-[var(--danger-subtle)] p-2 text-[var(--danger)]"
-                aria-label="حذف الفيديو"
-              >
-                <Trash2 className="h-3.5 w-3.5" />
-              </button>
+          {filtered.length === 0 ? (
+            <div className="rounded-lg border border-dashed border-[var(--border-strong)] p-6 text-center text-xs text-[var(--ink-muted)]">
+              لا توجد فيديوهات مضافة لهذا المسار بعد — ارفع أو أضف أول فيديو من النموذج الجانبي.
             </div>
-          ))}
+          ) : (
+            filtered.map((v) => (
+              <div
+                key={v.id}
+                className="flex items-center justify-between gap-3 rounded-lg border border-[var(--border-hairline)] bg-[var(--bg-canvas)] p-3"
+              >
+                <div className="min-w-0">
+                  <div className="truncate text-xs font-bold">{v.title}</div>
+                  <div className="font-mono-code mt-0.5 truncate text-[11px] text-[var(--ink-muted)]">
+                    {v.duration_label} · {v.video_src}
+                  </div>
+                </div>
+                <button
+                  type="button"
+                  onClick={() => handleDelete(v.id)}
+                  className="shrink-0 rounded-lg border border-red-500/30 bg-[var(--danger-subtle)] p-2 text-[var(--danger)]"
+                  aria-label="حذف الفيديو"
+                >
+                  <Trash2 className="h-3.5 w-3.5" />
+                </button>
+              </div>
+            ))
+          )}
         </div>
       </div>
     </div>

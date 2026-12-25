@@ -16,9 +16,9 @@ interface QuizRow {
 export default function AdminQuizzesPage() {
   const [tracks, setTracks] = useState<Array<{ id: string; short_title: string }>>([]);
   const [questions, setQuestions] = useState<QuizRow[]>([]);
-  const [filterTrack, setFilterTrack] = useState('html');
+  const [filterTrack, setFilterTrack] = useState('');
 
-  const [trackId, setTrackId] = useState('html');
+  const [trackId, setTrackId] = useState('');
   const [questionType, setQuestionType] = useState<'mcq' | 'written'>('mcq');
   const [question, setQuestion] = useState('');
   const [opt1, setOpt1] = useState('');
@@ -35,7 +35,12 @@ export default function AdminQuizzesPage() {
       supabase.from('tracks').select('id, short_title').order('sort_order'),
       supabase.from('quiz_questions').select('id, track_id, question, question_type, sort_order').order('sort_order'),
     ]);
-    if (tr.data) setTracks(tr.data);
+    if (tr.data && tr.data.length > 0) {
+      setTracks(tr.data);
+      const firstId = tr.data[0].id;
+      setTrackId((prev) => (prev && tr.data.some((t) => t.id === prev) ? prev : firstId));
+      setFilterTrack((prev) => (prev && tr.data.some((t) => t.id === prev) ? prev : firstId));
+    }
     if (qz.data) setQuestions(qz.data);
   }
 
@@ -210,33 +215,39 @@ export default function AdminQuizzesPage() {
         </div>
 
         <div className="space-y-2.5">
-          {filtered.map((q) => (
-            <div
-              key={q.id}
-              className="flex items-center justify-between gap-3 rounded-lg border border-[var(--border-hairline)] bg-[var(--bg-canvas)] p-3.5"
-            >
-              <div>
-                <span
-                  className={`mb-1 inline-block rounded px-2 py-0.5 text-[10px] font-bold ${
-                    q.question_type === 'written'
-                      ? 'bg-[var(--info-subtle)] text-[var(--info)]'
-                      : 'bg-[var(--accent-subtle)] text-[var(--accent)]'
-                  }`}
-                >
-                  {q.question_type === 'written' ? 'مقالي · مراجعة مشرف' : 'MCQ تلقائي'}
-                </span>
-                <div className="text-xs font-bold">{q.question}</div>
-              </div>
-              <button
-                type="button"
-                onClick={() => handleDelete(q.id)}
-                className="shrink-0 rounded-lg border border-red-500/30 bg-[var(--danger-subtle)] p-2 text-[var(--danger)]"
-                aria-label="حذف السؤال"
-              >
-                <Trash2 className="h-3.5 w-3.5" />
-              </button>
+          {filtered.length === 0 ? (
+            <div className="rounded-lg border border-dashed border-[var(--border-strong)] p-6 text-center text-xs text-[var(--ink-muted)]">
+              لا توجد أسئلة مضافة لهذا المسار بعد — أضف أول سؤال من النموذج الجانبي.
             </div>
-          ))}
+          ) : (
+            filtered.map((q) => (
+              <div
+                key={q.id}
+                className="flex items-center justify-between gap-3 rounded-lg border border-[var(--border-hairline)] bg-[var(--bg-canvas)] p-3.5"
+              >
+                <div>
+                  <span
+                    className={`mb-1 inline-block rounded px-2 py-0.5 text-[10px] font-bold ${
+                      q.question_type === 'written'
+                        ? 'bg-[var(--info-subtle)] text-[var(--info)]'
+                        : 'bg-[var(--accent-subtle)] text-[var(--accent)]'
+                    }`}
+                  >
+                    {q.question_type === 'written' ? 'مقالي · مراجعة مشرف' : 'MCQ تلقائي'}
+                  </span>
+                  <div className="text-xs font-bold">{q.question}</div>
+                </div>
+                <button
+                  type="button"
+                  onClick={() => handleDelete(q.id)}
+                  className="shrink-0 rounded-lg border border-red-500/30 bg-[var(--danger-subtle)] p-2 text-[var(--danger)]"
+                  aria-label="حذف السؤال"
+                >
+                  <Trash2 className="h-3.5 w-3.5" />
+                </button>
+              </div>
+            ))
+          )}
         </div>
       </div>
     </div>
