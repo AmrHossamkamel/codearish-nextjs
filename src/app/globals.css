@@ -1,0 +1,111 @@
+@import "tailwindcss";
+
+:root,
+[data-theme="dark"] {
+  --bg-canvas: #0C0E12;
+  --bg-surface: #14171F;
+  --bg-elevated: #1B202C;
+  --bg-code: #080A0F;
+  --ink-primary: #F3F4F0;
+  --ink-secondary: #A6B0C2;
+  --ink-muted: #6E788C;
+  --accent: #F5A623;
+  --accent-hover: #FFBA42;
+  --accent-ink: #0C0E12;
+  --accent-subtle: rgba(245, 166, 35, 0.13);
+  --success: #10B981;
+  --success-subtle: rgba(16, 185, 129, 0.14);
+  --danger: #EF4444;
+  --danger-subtle: rgba(239, 68, 68, 0.14);
+  --info: #38BDF8;
+  --info-subtle: rgba(56, 189, 248, 0.14);
+  --border-hairline: rgba(243, 244, 240, 0.09);
+  --border-strong: rgba(243, 244, 240, 0.17);
+}
+
+[data-theme="light"] {
+  --bg-canvas: #F6F6F2;
+  --bg-surface: #FFFFFF;
+  --bg-elevated: #EFEFE8;
+  --bg-code: #14171F;
+  --ink-primary: #12151C;
+  --ink-secondary: #4B5563;
+  --ink-muted: #6B7280;
+  --accent: #B45309;
+  --accent-hover: #92400E;
+  --accent-ink: #FFFFFF;
+  --accent-subtle: rgba(180, 83, 9, 0.11);
+  --success: #047857;
+  --success-subtle: rgba(4, 120, 87, 0.11);
+  --danger: #DC2626;
+  --danger-subtle: rgba(220, 38, 38, 0.11);
+  --info: #0369A1;
+  --info-subtle: rgba(3, 105, 161, 0.11);
+  --border-hairline: rgba(18, 21, 28, 0.1);
+  --border-strong: rgba(18, 21, 28, 0.2);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  max-width: 100%;
+  overflow-x: clip;
+  background-color: var(--bg-canvas);
+  color: var(--ink-primary);
+  font-family: var(--font-arabic), system-ui, -apple-system, sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+
+.font-mono-code {
+  font-family: var(--font-mono), ui-monospace, SFMono-Regular, Menlo, monospace;
+}
+
+.tnum {
+  font-variant-numeric: tabular-nums;
+}
+
+.ltr {
+  direction: ltr;
+  text-align: left;
+}
+
+.bg-arch-grid {
+  background-image:
+    linear-gradient(var(--border-hairline) 1px, transparent 1px),
+    linear-gradient(90deg, var(--border-hairline) 1px, transparent 1px);
+  background-size: 40px 40px;
+}
+
+/* Custom subtle scrollbars */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+::-webkit-scrollbar-track {
+  background: var(--bg-canvas);
+}
+::-webkit-scrollbar-thumb {
+  background: var(--border-strong);
+  border-radius: 99px;
+}
+
+/* Official Diploma Print Mode */
+@media print {
+  body * {
+    visibility: hidden;
+  }
+  #diploma-print-area,
+  #diploma-print-area * {
+    visibility: visible;
+  }
+  #diploma-print-area {
+    position: fixed;
+    inset: 16px;
+    background: #ffffff !important;
+    color: #111827 !important;
+    border: 3px solid #B45309 !important;
+  }
+}
