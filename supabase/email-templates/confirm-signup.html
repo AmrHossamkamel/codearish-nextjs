@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>تأكيد حسابك — أكاديمية كود عريش</title>
+</head>
+<body style="margin:0; padding:0; background-color:#0C0E12; font-family:'Segoe UI', Tahoma, Arial, sans-serif; color:#F3F4F0; direction:rtl;">
+  <table role="presentation" width="100%" cellspacing="0" cellpadding="0" border="0" style="background-color:#0C0E12; padding:32px 16px;">
+    <tr>
+      <td align="center">
+        <table role="presentation" width="100%" cellspacing="0" cellpadding="0" border="0" style="max-width:560px; background-color:#14171F; border:1px solid #262B38; border-radius:14px; overflow:hidden;">
+          <!-- Top Brand Accent Hairline -->
+          <tr>
+            <td style="height:4px; background-color:#F5A623; font-size:0; line-height:0;">&nbsp;</td>
+          </tr>
+
+          <!-- Header with CodeArish Logo -->
+          <tr>
+            <td align="center" style="padding:32px 28px 20px 28px; border-bottom:1px solid #232836;">
+              <img
+                src="https://nqvnocxyctntevfxycuv.supabase.co/storage/v1/object/public/brand-assets/logo.png"
+                alt="شعار أكاديمية كود عريش"
+                width="68"
+                height="68"
+                style="display:block; margin:0 auto 14px auto; border-radius:14px; border:0;"
+              />
+              <h1 style="margin:0; font-size:22px; font-weight:800; color:#F3F4F0; letter-spacing:0;">
+                أكاديمية كود عريش
+              </h1>
+              <p style="margin:6px 0 0 0; font-size:13px; color:#9CA3AF;">
+                كلية الحاسبات والمعلومات — جامعة العريش
+              </p>
+            </td>
+          </tr>
+
+          <!-- Main Body -->
+          <tr>
+            <td style="padding:30px 28px; text-align:right; direction:rtl;">
+              <p style="margin:0 0 14px 0; font-size:18px; font-weight:700; color:#F5A623;">
+                أهلاً بك{{ if .Data.full_name }} يا {{ .Data.full_name }}{{ end }}،
+              </p>
+              <p style="margin:0 0 18px 0; font-size:15px; line-height:1.8; color:#E5E7EB;">
+                شكراً لتسجيلك في <strong style="color:#F3F4F0;">أكاديمية كود عريش (CodeArish)</strong>.
+                خطوة واحدة فقط تفصلك عن الدخول إلى لوحتك التعليمية الخاصة، الدروس التفاعلية، ومعمل الكود المباشر.
+              </p>
+              <p style="margin:0 0 26px 0; font-size:14px; line-height:1.7; color:#9CA3AF;">
+                اضغط على الزر التالي لتأكيد بريدك الإلكتروني وتفعيل حسابك فوراً:
+              </p>
+
+              <!-- Primary CTA Button -->
+              <table role="presentation" width="100%" cellspacing="0" cellpadding="0" border="0">
+                <tr>
+                  <td align="center" style="padding:6px 0 24px 0;">
+                    <a
+                      href="{{ .ConfirmationURL }}"
+                      target="_blank"
+                      style="display:inline-block; background-color:#F5A623; color:#0C0E12; text-decoration:none; font-size:16px; font-weight:800; padding:14px 34px; border-radius:8px; letter-spacing:0;"
+                    >
+                      تأكيد وتفعيل حسابي الآن
+                    </a>
+                  </td>
+                </tr>
+              </table>
+
+              <!-- Optional Backup OTP Code Box -->
+              <table role="presentation" width="100%" cellspacing="0" cellpadding="0" border="0" style="background-color:#0C0E12; border:1px solid #232836; border-radius:10px; margin-bottom:20px;">
+                <tr>
+                  <td style="padding:16px 18px; text-align:center;">
+                    <p style="margin:0 0 6px 0; font-size:12px; color:#9CA3AF;">
+                      رمز التفعيل الاحتياطي (إن طُلب منك)
+                    </p>
+                    <p style="margin:0; font-family:'Courier New', Courier, monospace; font-size:22px; font-weight:800; letter-spacing:4px; color:#F5A623; direction:ltr;">
+                      {{ .Token }}
+                    </p>
+                  </td>
+                </tr>
+              </table>
+
+              <p style="margin:0; font-size:12px; line-height:1.7; color:#6B7280;">
+                إذا لم يعمل الزر، يمكنك نسخ الرابط التالي وفتحه في المتصفح:<br />
+                <a href="{{ .ConfirmationURL }}" style="color:#F5A623; word-break:break-all; direction:ltr; display:inline-block; margin-top:4px;">{{ .ConfirmationURL }}</a>
+              </p>
+            </td>
+          </tr>
+
+          <!-- Footer -->
+          <tr>
+            <td style="padding:18px 28px; background-color:#0F1218; border-top:1px solid #232836; text-align:center;">
+              <p style="margin:0; font-size:12px; color:#6B7280; line-height:1.6;">
+                أكاديمية كود عريش — مشروع تعليم برمجة الويب التفاعلي<br />
+                كلية الحاسبات والمعلومات · جامعة العريش · إذا لم تطلب إنشاء هذا الحساب يمكنك تجاهل هذه الرسالة.
+              </p>
+            </td>
+          </tr>
+        </table>
+      </td>
+    </tr>
+  </table>
+</body>
+</html>

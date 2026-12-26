@@ -7,6 +7,9 @@
     "build": "next build",
     "start": "next start --hostname 127.0.0.1 --port 3000",
     "typecheck": "tsc --noEmit",
+    "db:setup": "node scripts/setup-db.mjs",
+    "db:setup:empty": "node scripts/setup-db.mjs --no-seed",
+    "db:seed": "node scripts/setup-db.mjs --seed-only",
     "cf:build": "opennextjs-cloudflare build",
     "cf:deploy": "opennextjs-cloudflare build && opennextjs-cloudflare deploy"
   },
@@ -29,6 +32,7 @@
     "@types/node": "^22.0.0",
     "@types/react": "^19.0.0",
     "@types/react-dom": "^19.0.0",
+    "pg": "^8.23.1",
     "tailwindcss": "4.3.5",
     "typescript": "^5.8.3",
     "wrangler": "^4.177.0"
